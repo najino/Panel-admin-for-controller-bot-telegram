@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import {
   Search,
   UserCheck,
@@ -56,6 +57,7 @@ import { format } from 'date-fns';
 import { UserDetailsDialog } from './UserDetailsDialog';
 
 export function UsersPage() {
+  const { t, i18n } = useTranslation();
   const [filters, setFilters] = useState<UserFilters>({
     search: '',
     status: 'all',
@@ -172,9 +174,9 @@ export function UsersPage() {
     >
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">User Management</h1>
+        <h1 className="text-3xl font-bold tracking-tight">{t('users.title')}</h1>
         <p className="text-muted-foreground mt-2">
-          View and manage all bot users, their status, and actions
+          {t('users.subtitle')}
         </p>
       </div>
 
@@ -183,7 +185,7 @@ export function UsersPage() {
         <motion.div whileHover={{ y: -4 }} transition={{ duration: 0.2 }}>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total Users</CardTitle>
+              <CardTitle className="text-sm font-medium">{t('dashboard.totalUsers')}</CardTitle>
               <UserCheck className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
@@ -198,7 +200,7 @@ export function UsersPage() {
         <motion.div whileHover={{ y: -4 }} transition={{ duration: 0.2 }}>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Active Users</CardTitle>
+              <CardTitle className="text-sm font-medium">{t('dashboard.activeUsers')}</CardTitle>
               <UserCheck className="h-4 w-4 text-green-500" />
             </CardHeader>
             <CardContent>
@@ -215,7 +217,7 @@ export function UsersPage() {
         <motion.div whileHover={{ y: -4 }} transition={{ duration: 0.2 }}>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Muted Users</CardTitle>
+              <CardTitle className="text-sm font-medium">{t('dashboard.mutedUsers')}</CardTitle>
               <VolumeX className="h-4 w-4 text-yellow-500" />
             </CardHeader>
             <CardContent>
@@ -232,7 +234,7 @@ export function UsersPage() {
         <motion.div whileHover={{ y: -4 }} transition={{ duration: 0.2 }}>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Banned Users</CardTitle>
+              <CardTitle className="text-sm font-medium">{t('dashboard.bannedUsers')}</CardTitle>
               <Ban className="h-4 w-4 text-red-500" />
             </CardHeader>
             <CardContent>
@@ -253,12 +255,12 @@ export function UsersPage() {
         <CardContent className="pt-6">
           <div className="flex flex-col md:flex-row gap-4">
             <div className="flex-1 relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Search className={`absolute ${i18n.language === 'fa' ? 'right-3' : 'left-3'} top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground`} />
               <Input
-                placeholder="Search by username or Telegram ID..."
+                placeholder={t('users.filters.search')}
                 value={filters.search}
                 onChange={(e) => setFilters({ ...filters, search: e.target.value })}
-                className="pl-10"
+                className={i18n.language === 'fa' ? 'pr-10' : 'pl-10'}
               />
             </div>
             <Select
@@ -268,14 +270,13 @@ export function UsersPage() {
               }
             >
               <SelectTrigger className="w-full md:w-[180px]">
-                <SelectValue placeholder="Filter by status" />
+                <SelectValue placeholder={t('users.filters.status')} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All Users</SelectItem>
-                <SelectItem value="active">Active</SelectItem>
-                <SelectItem value="muted">Muted</SelectItem>
-                <SelectItem value="banned">Banned</SelectItem>
-                <SelectItem value="permanently_muted">Permanently Muted</SelectItem>
+                <SelectItem value="all">{t('users.filters.all')}</SelectItem>
+                <SelectItem value="active">{t('common.status.active')}</SelectItem>
+                <SelectItem value="muted">{t('common.status.muted')}</SelectItem>
+                <SelectItem value="banned">{t('common.status.banned')}</SelectItem>
               </SelectContent>
             </Select>
             <Select
@@ -285,12 +286,12 @@ export function UsersPage() {
               }
             >
               <SelectTrigger className="w-full md:w-[180px]">
-                <SelectValue placeholder="Sort by" />
+                <SelectValue placeholder={t('users.filters.sortBy')} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="username">Username</SelectItem>
-                <SelectItem value="joinDate">Join Date</SelectItem>
-                <SelectItem value="warningCount">Warning Count</SelectItem>
+                <SelectItem value="username">{t('users.table.username')}</SelectItem>
+                <SelectItem value="joinDate">{t('users.table.joinDate')}</SelectItem>
+                <SelectItem value="warningCount">{t('users.table.warnings')}</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -300,7 +301,7 @@ export function UsersPage() {
       {/* Users Table */}
       <Card>
         <CardHeader>
-          <CardTitle>Users</CardTitle>
+          <CardTitle>{t('common.users')}</CardTitle>
         </CardHeader>
         <CardContent>
           {isLoading ? (
@@ -314,8 +315,8 @@ export function UsersPage() {
           ) : data?.data.items.length === 0 ? (
             <EmptyState
               icon={UsersIcon}
-              title="No users found"
-              description="There are no users matching your filters. Try adjusting your search criteria."
+              title={t('users.empty.title')}
+              description={t('users.empty.desc')}
             />
           ) : (
             <>
@@ -323,12 +324,12 @@ export function UsersPage() {
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead className="w-[150px]">Username</TableHead>
-                      <TableHead className="hidden md:table-cell">Telegram ID</TableHead>
-                      <TableHead className="hidden lg:table-cell">Join Date</TableHead>
-                      <TableHead>Status</TableHead>
-                      <TableHead className="hidden sm:table-cell">Warnings</TableHead>
-                      <TableHead className="text-right">Actions</TableHead>
+                      <TableHead className="w-[150px]">{t('users.table.username')}</TableHead>
+                      <TableHead className="hidden md:table-cell">{t('users.table.telegramId')}</TableHead>
+                      <TableHead className="hidden lg:table-cell">{t('users.table.joinDate')}</TableHead>
+                      <TableHead>{t('users.table.status')}</TableHead>
+                      <TableHead className="hidden sm:table-cell">{t('users.table.warnings')}</TableHead>
+                      <TableHead className="text-right">{t('users.table.actions')}</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -358,7 +359,7 @@ export function UsersPage() {
                                 }}
                               >
                                 <Eye className="mr-2 h-4 w-4" />
-                                View Details
+                                {t('common.actions.viewDetails')}
                               </DropdownMenuItem>
                               {user.status === 'muted' && (
                                 <DropdownMenuItem

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { Shield, ShieldCheck, ShieldAlert, Plus } from 'lucide-react';
 import { adminsApi } from '@/api/admins';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -16,6 +17,7 @@ import type { Admin, AdminPermissions } from '@/types';
 import { format } from 'date-fns';
 
 export function AdminsPage() {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [editingAdmin, setEditingAdmin] = useState<string | null>(null);
 
@@ -60,9 +62,9 @@ export function AdminsPage() {
 
   const getRoleBadge = (permissions: AdminPermissions) => {
     const count = countActivePermissions(permissions);
-    if (count === 5) return <Badge variant="default">Super Admin</Badge>;
-    if (count >= 3) return <Badge variant="secondary">Moderator</Badge>;
-    return <Badge variant="outline">Junior Mod</Badge>;
+    if (count === 5) return <Badge variant="default">{t('common.status.superAdmin')}</Badge>;
+    if (count >= 3) return <Badge variant="secondary">{t('common.status.moderator')}</Badge>;
+    return <Badge variant="outline">{t('common.status.moderator')}</Badge>;
   };
 
   return (
@@ -75,14 +77,14 @@ export function AdminsPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Admin Management</h1>
+          <h1 className="text-3xl font-bold tracking-tight">{t('admins.title')}</h1>
           <p className="text-muted-foreground mt-2">
-            Manage admin roles and permissions with granular control
+            {t('admins.subtitle')}
           </p>
         </div>
         <Button>
           <Plus className="mr-2 h-4 w-4" />
-          Add Admin
+          {t('admins.addAdmin')}
         </Button>
       </div>
 
@@ -91,7 +93,7 @@ export function AdminsPage() {
         <motion.div whileHover={{ y: -4 }} transition={{ duration: 0.2 }}>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total Admins</CardTitle>
+              <CardTitle className="text-sm font-medium">{t('admins.stats.total')}</CardTitle>
               <Shield className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
@@ -106,7 +108,7 @@ export function AdminsPage() {
         <motion.div whileHover={{ y: -4 }} transition={{ duration: 0.2 }}>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Super Admins</CardTitle>
+              <CardTitle className="text-sm font-medium">{t('admins.stats.super')}</CardTitle>
               <ShieldCheck className="h-4 w-4 text-green-500" />
             </CardHeader>
             <CardContent>
@@ -124,7 +126,7 @@ export function AdminsPage() {
         <motion.div whileHover={{ y: -4 }} transition={{ duration: 0.2 }}>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Moderators</CardTitle>
+              <CardTitle className="text-sm font-medium">{t('admins.stats.mods')}</CardTitle>
               <ShieldAlert className="h-4 w-4 text-blue-500" />
             </CardHeader>
             <CardContent>
@@ -167,9 +169,9 @@ export function AdminsPage() {
             <CardContent className="py-8">
               <EmptyState
                 icon={Shield}
-                title="No admins found"
-                description="There are no administrators in the system yet. Add one to get started."
-                action={{ label: 'Add Admin', onClick: () => {} }}
+                title={t('admins.empty.title')}
+                description={t('admins.empty.desc')}
+                action={{ label: t('admins.empty.action'), onClick: () => {} }}
               />
             </CardContent>
           </Card>

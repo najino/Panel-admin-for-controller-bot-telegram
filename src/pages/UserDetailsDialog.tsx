@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import { warningsApi } from '@/api/warnings';
 import {
   Dialog,
@@ -20,6 +21,7 @@ interface UserDetailsDialogProps {
 }
 
 export function UserDetailsDialog({ user, open, onOpenChange }: UserDetailsDialogProps) {
+  const { t } = useTranslation();
   const { data: warnings } = useQuery({
     queryKey: ['warnings', user.id],
     queryFn: () => warningsApi.getUserWarnings(user.id),
@@ -45,9 +47,9 @@ export function UserDetailsDialog({ user, open, onOpenChange }: UserDetailsDialo
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-2xl">
         <DialogHeader>
-          <DialogTitle>User Details</DialogTitle>
+          <DialogTitle>{t('common.actions.viewDetails')}</DialogTitle>
           <DialogDescription>
-            Detailed information about @{user.username}
+            {t('common.actions.viewDetails')} @{user.username}
           </DialogDescription>
         </DialogHeader>
 
@@ -57,28 +59,28 @@ export function UserDetailsDialog({ user, open, onOpenChange }: UserDetailsDialo
             <div className="space-y-1">
               <div className="text-sm text-muted-foreground flex items-center gap-2">
                 <UserIcon className="h-4 w-4" />
-                Username
+                {t('users.table.username')}
               </div>
               <div className="font-medium">@{user.username}</div>
             </div>
             <div className="space-y-1">
               <div className="text-sm text-muted-foreground flex items-center gap-2">
                 <Hash className="h-4 w-4" />
-                Telegram ID
+                {t('users.table.telegramId')}
               </div>
               <div className="font-medium">{user.telegramId}</div>
             </div>
             <div className="space-y-1">
               <div className="text-sm text-muted-foreground flex items-center gap-2">
                 <Calendar className="h-4 w-4" />
-                Join Date
+                {t('users.table.joinDate')}
               </div>
               <div className="font-medium">
                 {format(new Date(user.joinDate), 'MMM dd, yyyy HH:mm')}
               </div>
             </div>
             <div className="space-y-1">
-              <div className="text-sm text-muted-foreground">Status</div>
+              <div className="text-sm text-muted-foreground">{t('users.table.status')}</div>
               <div className={`font-medium ${getStatusColor(user.status)}`}>
                 {user.status.replace('_', ' ').toUpperCase()}
               </div>

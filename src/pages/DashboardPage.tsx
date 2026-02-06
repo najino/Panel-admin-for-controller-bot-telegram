@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import {
   Users,
   Shield,
@@ -16,6 +17,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Skeleton } from '@/components/ui/skeleton';
 
 export function DashboardPage() {
+  const { t } = useTranslation();
   const { data: users } = useQuery({
     queryKey: ['users'],
     queryFn: () => usersApi.getUsers(undefined, 1, 100),
@@ -38,34 +40,34 @@ export function DashboardPage() {
 
   const stats = [
     {
-      title: 'Total Users',
+      title: t('dashboard.totalUsers'),
       value: users?.data.total || 0,
       icon: Users,
-      description: 'All registered users',
+      description: t('dashboard.allRegisteredUsers'),
       color: 'text-blue-500',
       bgColor: 'bg-blue-500/10',
     },
     {
-      title: 'Active Admins',
+      title: t('dashboard.activeAdmins'),
       value: admins?.data.length || 0,
       icon: Shield,
-      description: 'Managing the community',
+      description: t('dashboard.managingCommunity'),
       color: 'text-green-500',
       bgColor: 'bg-green-500/10',
     },
     {
-      title: 'Total Warnings',
+      title: t('dashboard.totalWarnings'),
       value: warnings?.data.length || 0,
       icon: AlertTriangle,
-      description: 'Issued warnings',
+      description: t('dashboard.issuedWarnings'),
       color: 'text-yellow-500',
       bgColor: 'bg-yellow-500/10',
     },
     {
-      title: 'Forbidden Keywords',
+      title: t('dashboard.forbiddenKeywords'),
       value: keywords?.data.length || 0,
       icon: Ban,
-      description: 'Auto-moderation active',
+      description: t('dashboard.autoModerationActive'),
       color: 'text-red-500',
       bgColor: 'bg-red-500/10',
     },
@@ -84,9 +86,9 @@ export function DashboardPage() {
     >
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
+        <h1 className="text-3xl font-bold tracking-tight">{t('dashboard.title')}</h1>
         <p className="text-muted-foreground mt-2">
-          Welcome back! Here's an overview of your bot moderation system
+          {t('dashboard.welcome')}
         </p>
       </div>
 
@@ -127,14 +129,14 @@ export function DashboardPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Activity className="h-5 w-5" />
-              User Status Distribution
+              {t('dashboard.userStatus')}
             </CardTitle>
-            <CardDescription>Current status of all users</CardDescription>
+            <CardDescription>{t('dashboard.userStatusDesc')}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-sm font-medium">Active Users</span>
+                <span className="text-sm font-medium">{t('dashboard.activeUsers')}</span>
                 <span className="text-sm font-bold text-green-600">{activeUsers}</span>
               </div>
               <div className="h-2 bg-muted rounded-full overflow-hidden">
@@ -149,7 +151,7 @@ export function DashboardPage() {
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-sm font-medium">Muted Users</span>
+                <span className="text-sm font-medium">{t('dashboard.mutedUsers')}</span>
                 <span className="text-sm font-bold text-yellow-600">{mutedUsers}</span>
               </div>
               <div className="h-2 bg-muted rounded-full overflow-hidden">
@@ -164,7 +166,7 @@ export function DashboardPage() {
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-sm font-medium">Banned Users</span>
+                <span className="text-sm font-medium">{t('dashboard.bannedUsers')}</span>
                 <span className="text-sm font-bold text-red-600">{bannedUsers}</span>
               </div>
               <div className="h-2 bg-muted rounded-full overflow-hidden">
@@ -183,9 +185,9 @@ export function DashboardPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <TrendingUp className="h-5 w-5" />
-              Moderation Activity
+              {t('dashboard.moderationActivity')}
             </CardTitle>
-            <CardDescription>Recent moderation statistics</CardDescription>
+            <CardDescription>{t('dashboard.recentStats')}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex items-center justify-between py-3 border-b">
@@ -194,8 +196,8 @@ export function DashboardPage() {
                   <AlertTriangle className="h-5 w-5 text-yellow-500" />
                 </div>
                 <div>
-                  <p className="text-sm font-medium">Warnings Issued</p>
-                  <p className="text-xs text-muted-foreground">All time</p>
+                  <p className="text-sm font-medium">{t('dashboard.warningsIssued')}</p>
+                  <p className="text-xs text-muted-foreground">{t('dashboard.allTime')}</p>
                 </div>
               </div>
               <span className="text-lg font-bold">{warnings?.data.length || 0}</span>
@@ -207,8 +209,8 @@ export function DashboardPage() {
                   <Ban className="h-5 w-5 text-red-500" />
                 </div>
                 <div>
-                  <p className="text-sm font-medium">Active Keyword Filters</p>
-                  <p className="text-xs text-muted-foreground">Auto-moderation</p>
+                  <p className="text-sm font-medium">{t('dashboard.activeKeywords')}</p>
+                  <p className="text-xs text-muted-foreground">{t('dashboard.autoModeration')}</p>
                 </div>
               </div>
               <span className="text-lg font-bold">{keywords?.data.length || 0}</span>
@@ -220,8 +222,8 @@ export function DashboardPage() {
                   <Shield className="h-5 w-5 text-green-500" />
                 </div>
                 <div>
-                  <p className="text-sm font-medium">Active Moderators</p>
-                  <p className="text-xs text-muted-foreground">Online now</p>
+                  <p className="text-sm font-medium">{t('dashboard.activeModerators')}</p>
+                  <p className="text-xs text-muted-foreground">{t('dashboard.onlineNow')}</p>
                 </div>
               </div>
               <span className="text-lg font-bold">{admins?.data.length || 0}</span>
@@ -233,13 +235,13 @@ export function DashboardPage() {
       {/* Quick Actions */}
       <Card>
         <CardHeader>
-          <CardTitle>System Health</CardTitle>
-          <CardDescription>Everything is running smoothly</CardDescription>
+          <CardTitle>{t('dashboard.systemHealth')}</CardTitle>
+          <CardDescription>{t('dashboard.systemRunningSmooth')}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="flex items-center gap-2">
             <div className="h-3 w-3 rounded-full bg-green-500 animate-pulse" />
-            <span className="text-sm font-medium">All systems operational</span>
+            <span className="text-sm font-medium">{t('dashboard.allSystemsOperational')}</span>
           </div>
         </CardContent>
       </Card>

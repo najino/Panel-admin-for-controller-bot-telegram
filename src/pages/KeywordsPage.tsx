@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { Ban, Plus, Trash2, Search } from 'lucide-react';
 import { keywordsApi } from '@/api/keywords';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -34,6 +35,7 @@ import type { Keyword } from '@/types';
 import { format } from 'date-fns';
 
 export function KeywordsPage() {
+  const { t, i18n } = useTranslation();
   const [addDialogOpen, setAddDialogOpen] = useState(false);
   const [newKeyword, setNewKeyword] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
@@ -88,31 +90,31 @@ export function KeywordsPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Keyword Moderation</h1>
+          <h1 className="text-3xl font-bold tracking-tight">{t('keywords.title')}</h1>
           <p className="text-muted-foreground mt-2">
-            Manage forbidden keywords that automatically trigger warnings
+            {t('keywords.subtitle')}
           </p>
         </div>
         <Dialog open={addDialogOpen} onOpenChange={setAddDialogOpen}>
           <DialogTrigger asChild>
             <Button>
               <Plus className="mr-2 h-4 w-4" />
-              Add Keyword
+              {t('keywords.addKeyword')}
             </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Add Forbidden Keyword</DialogTitle>
+              <DialogTitle>{t('keywords.dialog.title')}</DialogTitle>
               <DialogDescription>
-                Add a keyword that will automatically issue a warning when used
+                {t('keywords.dialog.desc')}
               </DialogDescription>
             </DialogHeader>
             <div className="space-y-4 py-4">
               <div className="space-y-2">
-                <Label htmlFor="keyword">Keyword</Label>
+                <Label htmlFor="keyword">{t('keywords.dialog.label')}</Label>
                 <Input
                   id="keyword"
-                  placeholder="Enter forbidden keyword"
+                  placeholder={t('keywords.dialog.placeholder')}
                   value={newKeyword}
                   onChange={(e) => setNewKeyword(e.target.value)}
                 />
@@ -123,7 +125,7 @@ export function KeywordsPage() {
                 onClick={() => addKeywordMutation.mutate(newKeyword)}
                 disabled={!newKeyword.trim()}
               >
-                Add Keyword
+                {t('keywords.addKeyword')}
               </Button>
             </DialogFooter>
           </DialogContent>
@@ -134,7 +136,7 @@ export function KeywordsPage() {
       <motion.div whileHover={{ y: -4 }} transition={{ duration: 0.2 }}>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Forbidden Keywords</CardTitle>
+            <CardTitle className="text-sm font-medium">{t('keywords.stats.total')}</CardTitle>
             <Ban className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -144,7 +146,7 @@ export function KeywordsPage() {
               <div className="text-2xl font-bold">{keywords?.data.length || 0}</div>
             )}
             <p className="text-xs text-muted-foreground mt-2">
-              Automatically monitored in all messages
+              {t('keywords.stats.desc')}
             </p>
           </CardContent>
         </Card>
@@ -154,12 +156,12 @@ export function KeywordsPage() {
       <Card>
         <CardContent className="pt-6">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Search className={`absolute ${i18n.language === 'fa' ? 'right-3' : 'left-3'} top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground`} />
             <Input
-              placeholder="Search keywords..."
+              placeholder={t('keywords.search')}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10"
+              className={i18n.language === 'fa' ? 'pr-10' : 'pl-10'}
             />
           </div>
         </CardContent>
@@ -168,9 +170,9 @@ export function KeywordsPage() {
       {/* Keywords List */}
       <Card>
         <CardHeader>
-          <CardTitle>Forbidden Keywords</CardTitle>
+          <CardTitle>{t('keywords.list.title')}</CardTitle>
           <CardDescription>
-            Keywords that trigger automatic warnings when detected
+            {t('keywords.list.desc')}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -183,16 +185,16 @@ export function KeywordsPage() {
           ) : filteredKeywords.length === 0 ? (
             <EmptyState
               icon={Ban}
-              title={searchQuery ? 'No keywords found' : 'No keywords added yet'}
+              title={searchQuery ? t('keywords.empty.noResults') : t('keywords.empty.noKeywords')}
               description={
                 searchQuery
-                  ? 'Try adjusting your search criteria'
-                  : 'Start by adding forbidden keywords to enable auto-moderation'
+                  ? t('keywords.empty.adjust')
+                  : t('keywords.empty.startAdd')
               }
               action={
                 !searchQuery
                   ? {
-                      label: 'Add Keyword',
+                      label: t('keywords.addKeyword'),
                       onClick: () => setAddDialogOpen(true),
                     }
                   : undefined

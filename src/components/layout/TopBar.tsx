@@ -1,4 +1,5 @@
-import { Bell, Search, User, LogOut, Settings, Menu } from 'lucide-react';
+import { Bell, Search, User, LogOut, Settings, Menu, Globe } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -17,6 +18,7 @@ import { motion } from 'framer-motion';
 export function TopBar() {
   const { admin, logout } = useAuthStore();
   const { setMobileOpen } = useSidebarStore();
+  const { t, i18n } = useTranslation();
 
   return (
     <motion.header
@@ -39,11 +41,11 @@ export function TopBar() {
         {/* Search Bar */}
         <div className="flex items-center flex-1 max-w-md">
           <div className="relative w-full">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Search className={`absolute ${i18n.language === 'fa' ? 'right-3' : 'left-3'} top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground`} />
             <Input
               type="search"
-              placeholder="Search users, admins..."
-              className="pl-10"
+              placeholder={t('common.searchPlaceholder')}
+              className={i18n.language === 'fa' ? 'pr-10' : 'pl-10'}
             />
           </div>
         </div>
@@ -51,6 +53,23 @@ export function TopBar() {
 
       {/* Right Section */}
       <div className="flex items-center gap-2 lg:gap-4">
+        {/* Language Switcher */}
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="ghost" size="icon">
+              <Globe className="h-5 w-5" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem onClick={() => i18n.changeLanguage('en')}>
+              English
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => i18n.changeLanguage('fa')}>
+              فارسی
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+
         {/* Theme Toggle */}
         <ThemeToggle />
 
@@ -73,20 +92,20 @@ export function TopBar() {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-56">
-            <DropdownMenuLabel>My Account</DropdownMenuLabel>
+            <DropdownMenuLabel>{t('common.myAccount')}</DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuItem>
               <User className="mr-2 h-4 w-4" />
-              <span>Profile</span>
+              <span>{t('common.profile')}</span>
             </DropdownMenuItem>
             <DropdownMenuItem>
               <Settings className="mr-2 h-4 w-4" />
-              <span>Settings</span>
+              <span>{t('common.settings')}</span>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={logout} className="text-red-600">
               <LogOut className="mr-2 h-4 w-4" />
-              <span>Logout</span>
+              <span>{t('common.logout')}</span>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

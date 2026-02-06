@@ -1,8 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-persian: 'Vazirmatn', system-ui, sans-serif;
+  }
+  
+  html[lang="fa"] {
+    font-family: var(--font-persian);
+  }
+
   :root {
     --background: 0 0% 100%;
     --foreground: 222.2 84% 4.9%;

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { AlertTriangle, Plus, Trash2, Filter } from 'lucide-react';
 import { warningsApi } from '@/api/warnings';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -34,6 +35,7 @@ import type { Warning } from '@/types';
 import { format } from 'date-fns';
 
 export function WarningsPage() {
+  const { t } = useTranslation();
   const [addDialogOpen, setAddDialogOpen] = useState(false);
   const [deleteDialog, setDeleteDialog] = useState<{ open: boolean; warning: Warning | null }>({
     open: false,
@@ -94,32 +96,31 @@ export function WarningsPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Warning System</h1>
+          <h1 className="text-3xl font-bold tracking-tight">{t('warnings.title')}</h1>
           <p className="text-muted-foreground mt-2">
-            Track and manage user warnings. 3 warnings = automatic permanent mute
+            {t('warnings.subtitle')}
           </p>
         </div>
         <Dialog open={addDialogOpen} onOpenChange={setAddDialogOpen}>
           <DialogTrigger asChild>
             <Button>
               <Plus className="mr-2 h-4 w-4" />
-              Issue Warning
+              {t('warnings.issueWarning')}
             </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Issue Warning</DialogTitle>
+              <DialogTitle>{t('warnings.dialog.title')}</DialogTitle>
               <DialogDescription>
-                Issue a warning to a user. At 3 warnings, they will be automatically muted
-                permanently.
+                {t('warnings.dialog.desc')}
               </DialogDescription>
             </DialogHeader>
             <div className="space-y-4 py-4">
               <div className="space-y-2">
-                <Label htmlFor="userId">User ID</Label>
+                <Label htmlFor="userId">{t('warnings.dialog.userId')}</Label>
                 <Input
                   id="userId"
-                  placeholder="Enter user ID"
+                  placeholder={t('warnings.dialog.userId')}
                   value={newWarning.userId}
                   onChange={(e) =>
                     setNewWarning({ ...newWarning, userId: e.target.value })
@@ -127,10 +128,10 @@ export function WarningsPage() {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="reason">Reason</Label>
+                <Label htmlFor="reason">{t('warnings.dialog.reason')}</Label>
                 <Input
                   id="reason"
-                  placeholder="Enter warning reason"
+                  placeholder={t('warnings.dialog.reason')}
                   value={newWarning.reason}
                   onChange={(e) =>
                     setNewWarning({ ...newWarning, reason: e.target.value })
@@ -143,7 +144,7 @@ export function WarningsPage() {
                 onClick={() => addWarningMutation.mutate()}
                 disabled={!newWarning.userId || !newWarning.reason}
               >
-                Issue Warning
+                {t('warnings.issueWarning')}
               </Button>
             </DialogFooter>
           </DialogContent>
@@ -155,7 +156,7 @@ export function WarningsPage() {
         <motion.div whileHover={{ y: -4 }} transition={{ duration: 0.2 }}>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total Warnings</CardTitle>
+              <CardTitle className="text-sm font-medium">{t('warnings.stats.total')}</CardTitle>
               <AlertTriangle className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
@@ -170,7 +171,7 @@ export function WarningsPage() {
         <motion.div whileHover={{ y: -4 }} transition={{ duration: 0.2 }}>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Users with Warnings</CardTitle>
+              <CardTitle className="text-sm font-medium">{t('warnings.stats.usersWithWarnings')}</CardTitle>
               <AlertTriangle className="h-4 w-4 text-yellow-500" />
             </CardHeader>
             <CardContent>
@@ -187,7 +188,7 @@ export function WarningsPage() {
         <motion.div whileHover={{ y: -4 }} transition={{ duration: 0.2 }}>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Critical (3+ Warnings)</CardTitle>
+              <CardTitle className="text-sm font-medium">{t('warnings.stats.critical')}</CardTitle>
               <AlertTriangle className="h-4 w-4 text-red-500" />
             </CardHeader>
             <CardContent>
@@ -230,10 +231,10 @@ export function WarningsPage() {
             <CardContent className="py-8">
               <EmptyState
                 icon={AlertTriangle}
-                title="No warnings issued yet"
-                description="There are no warnings in the system. Warnings will appear here when issued to users."
+                title={t('warnings.empty.title')}
+                description={t('warnings.empty.desc')}
                 action={{
-                  label: 'Issue Warning',
+                  label: t('warnings.issueWarning'),
                   onClick: () => setAddDialogOpen(true),
                 }}
               />

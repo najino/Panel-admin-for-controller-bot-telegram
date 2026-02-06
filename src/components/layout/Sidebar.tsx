@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import {
   Users,
   Shield,
@@ -14,37 +15,38 @@ import { cn } from '@/lib/utils';
 import { useSidebarStore } from '@/stores/sidebar';
 import { useEffect } from 'react';
 
-const menuItems = [
-  {
-    title: 'Dashboard',
-    icon: LayoutDashboard,
-    path: '/',
-  },
-  {
-    title: 'Users',
-    icon: Users,
-    path: '/users',
-  },
-  {
-    title: 'Admins',
-    icon: Shield,
-    path: '/admins',
-  },
-  {
-    title: 'Warnings',
-    icon: AlertTriangle,
-    path: '/warnings',
-  },
-  {
-    title: 'Keywords',
-    icon: Ban,
-    path: '/keywords',
-  },
-];
-
 export function Sidebar() {
+  const { t } = useTranslation();
   const location = useLocation();
   const { isCollapsed, toggleSidebar, isMobileOpen, setMobileOpen } = useSidebarStore();
+
+  const menuItems = [
+    {
+      title: t('common.dashboard'),
+      icon: LayoutDashboard,
+      path: '/',
+    },
+    {
+      title: t('common.users'),
+      icon: Users,
+      path: '/users',
+    },
+    {
+      title: t('common.admins'),
+      icon: Shield,
+      path: '/admins',
+    },
+    {
+      title: t('common.warnings'),
+      icon: AlertTriangle,
+      path: '/warnings',
+    },
+    {
+      title: t('common.keywords'),
+      icon: Ban,
+      path: '/keywords',
+    },
+  ];
 
   // Close mobile menu on route change
   useEffect(() => {
@@ -100,7 +102,7 @@ export function Sidebar() {
               className="flex items-center gap-2"
             >
               <Shield className="h-6 w-6 text-primary" />
-              <span className="text-lg font-semibold">Bot Admin</span>
+              <span className="text-lg font-semibold">{t('common.appName')}</span>
             </motion.div>
           )}
           {isCollapsed && <Shield className="h-6 w-6 text-primary mx-auto" />}
@@ -170,7 +172,7 @@ export function Sidebar() {
               isCollapsed ? "text-center" : "",
             )}
           >
-            {isCollapsed ? "☕❤️" : "Made with ☕ & ❤️  by Najino"}
+            {isCollapsed ? "☕❤️" : t('common.footer.madeWith')}
           </div>
         </div>
       </motion.aside>
